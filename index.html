@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oscar Pablo Morales Zuñiga · Física Computacional e Ingeniería de Software</title>
+<meta name="description" content="Oscar Pablo Morales Zuñiga: física computacional (FCFM-BUAP) e ingeniería de software (UVEG). Simulación MPI con CMS Open Data, espectroscopía estelar y plataformas web en producción con LiminalCoded.">
+<meta name="author" content="Oscar Pablo Morales Zuñiga">
+<meta name="theme-color" content="#0a0f1e">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OscarPab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Oscar Pablo Morales Zuñiga · Portafolio y tarjeta de presentación">
+<meta property="og:description" content="Física computacional e ingeniería de software. Investigación abierta, plataformas en producción y CV completo.">
+<meta property="og:image" content="https://oscarpab.github.io/images/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.className+=" js"</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Oscar Pablo Morales Zuñiga",
+  "jobTitle": "Físico computacional e ingeniero de software",
+  "email": "mailto:oscaripingui@gmail.com",
+  "telephone": "+52 744 153 5937",
+  "address": { "@type": "PostalAddress", "addressLocality": "Puebla", "addressCountry": "MX" },
+  "affiliation": [
+    { "@type": "CollegeOrUniversity", "name": "Benemérita Universidad Autónoma de Puebla (BUAP)" },
+    { "@type": "CollegeOrUniversity", "name": "Universidad Virtual del Estado de Guanajuato (UVEG)" }
+  ],
+  "sameAs": [
+    "https://github.com/OscarPab",
+    "https://www.linkedin.com/in/oscarpab/",
+    "https://orcid.org/0009-0006-0860-2809",
+    "https://www.researchgate.net/profile/Oscar-Pablo-Morales-Zuniga",
+    "https://liminalcoded.com/"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#inicio" aria-label="Oscar Pab, inicio">Oscar<span>Pab</span></a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#sobre-mi" data-nav="sobre-mi">Sobre mí</a>
+    <a href="#trayectoria" data-nav="trayectoria">Trayectoria</a>
+    <a href="#formacion" data-nav="formacion">Formación</a>
+    <a href="#investigacion" data-nav="investigacion">Investigación</a>
+    <a href="#publicaciones" data-nav="publicaciones">Publicaciones</a>
+    <a href="#ingenieria" data-nav="ingenieria">Ingeniería</a>
+    <a href="#habilidades" data-nav="habilidades">Stack</a>
+    <a href="#contacto" data-nav="contacto">Contacto</a>
+  </nav>
+  <div class="top-actions">
+    <button class="btn-install" id="btn-install" type="button" hidden>Instalar app</button>
+    <a class="btn-mini" href="#tarjeta">Mi tarjeta</a>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Navegación rápida">
+  <a href="#inicio" data-nav="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a>
+  <a href="#trayectoria" data-nav="trayectoria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg><span>Trayectoria</span></a>
+  <a href="#investigacion" data-nav="investigacion" class="featured"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg><span>Física</span></a>
+  <a href="#ingenieria" data-nav="ingenieria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span>Ingeniería</span></a>
+  <a href="#tarjeta" data-nav="tarjeta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.8-2.4 3-2.4s2.4.8 3 2.4M14 10h4M14 13h3"/></svg><span>Tarjeta</span></a>
+</nav>
+
+<main id="contenido">
+
+<!-- ================= INICIO ================= -->
+<section class="hero" id="inicio">
+  <canvas id="space" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Puebla, México · Remoto / híbrido flexible</p>
+    <h1>Oscar Pablo <span>Morales Zuñiga</span></h1>
+    <p class="role">Física Computacional · Ingeniería de Software · Full-Stack &amp; Scientific Software Engineer</p>
+    <p class="lead">Físico computacional en formación (FCFM-BUAP), estudiante de Ingeniería en Sistemas Computacionales (UVEG), desarrollador Full-Stack y emprendedor tecnológico. Combino rigor físico-matemático con software en producción: cómputo paralelo en C++17/MPI con datos del CERN, espectroscopía estelar en el navegador y plataformas web para instituciones y negocios.</p>
+    <div class="cta">
+      <a class="btn primary" href="#investigacion">Ver proyectos</a>
+      <a class="btn" href="#contacto">Contactar</a>
+      <a class="btn ghost" href="#tarjeta">Mi tarjeta digital</a>
+    </div>
+    <div class="cta cv-cta">
+      <a class="btn small outline" href="cv/CV_Integral_Oscar_Pablo_Morales_Zuniga.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar CV (español)</a>
+      <a class="btn small outline" href="cv/CV_Integral_Oscar_Pablo_Morales_Zuniga_EN.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Download CV (English)</a>
+    </div>
+    <ul class="social" aria-label="Perfiles">
+      <li><a href="https://github.com/OscarPab" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.6-1.3-2.2-.3-4.600-1.100-4.600-5a3.900 3.900 0 0 1 1-2.700 3.600 3.600 0 0 1 .1-2.700s.8-.3 2.800 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1a3.600 3.600 0 0 1 .1 2.700 3.900 3.900 0 0 1 1 2.700c0 3.900-2.400 4.700-4.600 5 .4.300.7.900.7 1.800v2.700c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/oscarpab/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.500 3A2.500 2.500 0 1 0 4.500 8 2.500 2.500 0 0 0 4.500 3zM2 9.500h5V22H2zM9.500 9.500h4.800v1.700h.1c.7-1.300 2.300-2 4-2 3.400 0 4.100 2.200 4.100 5.100V22h-5v-6.600c0-1.600 0-3.600-2.200-3.600s-2.500 1.700-2.500 3.500V22h-5z"/></svg></a></li>
+      <li><a href="https://orcid.org/0009-0006-0860-2809" target="_blank" rel="noopener noreferrer" aria-label="ORCID" class="txt">ORCID</a></li>
+      <li><a href="https://www.researchgate.net/profile/Oscar-Pablo-Morales-Zuniga" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate" class="txt">RG</a></li>
+      <li><a href="mailto:oscaripingui@gmail.com" aria-label="Correo"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+    </ul>
+  </div>
+  <a class="scroll-hint" href="#sobre-mi" aria-label="Bajar"><span></span></a>
+</section>
+
+<!-- ================= SOBRE MI ================= -->
+<section id="sobre-mi">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Sobre mí</p>
+      <h2>Entre la física y el software</h2>
+    </header>
+    <div class="about">
+      <div class="about-text reveal">
+        <p>Soy físico computacional en formación y desarrollador de software Full-Stack radicado en Puebla, México. Estudio la <strong>Licenciatura en Física</strong> en la FCFM de la BUAP y la <strong>Ingeniería en Sistemas Computacionales</strong> en la UVEG. Esa doble formación me permite llevar un problema desde el modelo físico hasta un producto que la gente usa.</p>
+        <p>En física computacional desarrollo herramientas reproducibles y abiertas: simulación Monte Carlo en clústeres MPI con datos reales del CERN, análisis de espectros estelares en el navegador y laboratorios virtuales para la enseñanza. Soy miembro estudiantil de la <strong>Sociedad Mexicana de Física (SMF)</strong> y autor o desarrollador de <strong>4 obras científicas y de software con DOI oficial en Zenodo</strong>.</p>
+        <p>En ingeniería dirijo <strong>LiminalCoded</strong>, donde diseño y mantengo plataformas en producción: un sistema institucional para la FCFM, tiendas en línea con pagos, PWA y puntos de venta para negocios reales. También fundé AxoSchool, una escuela virtual con plataforma propia.</p>
+      </div>
+      <ul class="stats reveal">
+        <li><b>4</b><span>Obras con DOI en Zenodo</span></li>
+        <li><b>6+</b><span>Plataformas web en producción</span></li>
+        <li><b>35+</b><span>Repositorios públicos en GitHub</span></li>
+        <li><b>289×</b><span>Menos error en masa invariante (SIMEX-RACSO)</span></li>
+        <li><b>2</b><span>Carreras universitarias en curso</span></li>
+        <li><b>3</b><span>Hackatones internacionales y nacionales</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRAYECTORIA ================= -->
+<section id="trayectoria" class="alt">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Experiencia profesional y liderazgo tecnológico</p>
+      <h2>Trayectoria</h2>
+    </header>
+    <ol class="timeline">
+      <li class="reveal">
+        <time>Ago 2025 – Actualidad</time>
+        <h3>Founder &amp; Lead Developer</h3>
+        <p class="org"><a href="https://liminalcoded.com/" target="_blank" rel="noopener noreferrer">LiminalCoded</a> · Puebla, México</p>
+        <p>Fundador y líder técnico de un estudio de ingeniería de software enfocado en aplicaciones web progresivas (PWA), sistemas administrativos y de punto de venta, comercio electrónico y plataformas institucionales en operación real.</p>
+        <ul>
+          <li>Arquitectura, desarrollo Full-Stack, integración de pasarelas de pago (Mercado Pago), automatización de alertas por WhatsApp y despliegue en Google Cloud Platform, Vercel, Railway, Hostinger y VPS Linux.</li>
+          <li>Utilidades web gratuitas que corren 100 % en el navegador: Liminal QR, Liminal Studio (optimizador de imágenes) y generador de avisos de privacidad LFPDPPP.</li>
+        </ul>
+      </li>
+      <li class="reveal">
+        <time>Ene 2026 – Actualidad</time>
+        <h3>Founder &amp; Arquitecto de Plataforma</h3>
+        <p class="org">AxoSchool · Puebla, México</p>
+        <p>Fundación y dirección de una escuela virtual con plataforma propia e impartición activa de clases en línea.</p>
+        <ul>
+          <li>Diseño de un ecosistema de aprendizaje práctico y gamificado: videojuego educativo con niveles, misiones y jefes, arena de exámenes, economía virtual y tutor inteligente 24/7.</li>
+        </ul>
+      </li>
+      <li class="reveal">
+        <time>2025 – Actualidad</time>
+        <h3>Fundador y propietario (e-commerce y operación digital)</h3>
+        <p class="org"><a href="https://bisgato.shop/" target="_blank" rel="noopener noreferrer">BisGato Repostería</a> · Puebla, México</p>
+        <p>Dirección operativa y desarrollo de una tienda en línea instalable (PWA) con carrito, cuentas de clientes, horarios de entrega, pago con Mercado Pago e integración operativa con Uber Eats.</p>
+      </li>
+      <li class="reveal">
+        <time>2025 – Actualidad</time>
+        <h3>Cofundador y socio (tecnología y operación digital)</h3>
+        <p class="org"><a href="https://acaparadise.com/" target="_blank" rel="noopener noreferrer">AcaParadise</a> · Acapulco, Guerrero</p>
+        <p>Liderazgo tecnológico de una plataforma de turismo digital con venta en línea de experiencias (Barra de Coyuca), boletos digitales con QR, cotizador de yates y hoteles, y pagos en línea.</p>
+      </li>
+      <li class="reveal">
+        <time>Feb 2022 – Actualidad</time>
+        <h3>Desarrollador Full-Stack independiente (OscarDev)</h3>
+        <p class="org">Consultor web, software científico y gestión operativa · Puebla / Acapulco, México</p>
+        <p>Desarrollo a la medida de aplicaciones web, automatización y herramientas de análisis de datos para clientes locales y proyectos académicos. Experiencia previa en operación comercial y logística: fundador de Mandaditos Diamante y administración de alojamiento en Airbnb.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= FORMACION ================= -->
+<section id="formacion">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Formación académica y certificaciones</p>
+      <h2>Educación</h2>
+    </header>
+    <div class="grid two">
+      <article class="card pad reveal">
+        <time class="chip">Ago 2023 – Actualidad</time>
+        <h3>Licenciatura en Física</h3>
+        <p class="org">Facultad de Ciencias Físico Matemáticas (FCFM) · Benemérita Universidad Autónoma de Puebla (BUAP)</p>
+        <p>Enfoque en física computacional, física de partículas (análisis con CMS Open Data), astrofísica observacional y espectral, electromagnetismo y métodos numéricos.</p>
+        <p>Desarrollo del sistema institucional de inventario y préstamos de laboratorio <strong>LabFCFM</strong>, en producción para la facultad.</p>
+      </article>
+      <article class="card pad reveal">
+        <time class="chip">Oct 2022 – Feb 2027</time>
+        <h3>Ingeniería en Sistemas Computacionales</h3>
+        <p class="org">División de Ingeniería y Ciencias Exactas · Universidad Virtual del Estado de Guanajuato (UVEG), en línea</p>
+        <p>Formación integral en arquitectura de software, bases de datos relacionales, ingeniería web, estructuras de datos, redes y despliegue en la nube. Cédula profesional en trámite; entrega programada para febrero de 2027.</p>
+      </article>
+    </div>
+    <h3 class="sub reveal">Formación complementaria y afiliaciones</h3>
+    <ul class="cards-list">
+      <li class="card pad reveal"><h4>Microsoft Learn · Computación cuántica</h4><p>Módulos de Azure Quantum, programación en Q# y estimación de recursos cuánticos.</p></li>
+      <li class="card pad reveal"><h4>BYU-Pathway Worldwide</h4><p>Cursos internacionales de formación universitaria y habilidades profesionales.</p></li>
+      <li class="card pad reveal"><h4>Backend y agilidad</h4><p>Certificaciones en Java, Spring Boot, Business Agility y Desarrollo Personal.</p></li>
+      <li class="card pad reveal"><h4>Sociedad Mexicana de Física</h4><p>Miembro estudiantil activo (2026 – actualidad).</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= INVESTIGACION ================= -->
+<section id="investigacion" class="alt">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Cómputo científico, física y divulgación interactiva</p>
+      <h2>Investigación y software científico</h2>
+      <p class="intro">Herramientas abiertas y reproducibles, validadas con datos reales.</p>
+    </header>
+
+    <div class="grid two">
+      <article class="card project featured reveal">
+        <div class="thumb"><img src="https://github.com/OscarPab/SIMEX-RACSO/raw/main/paper/figures/fig_cms_spectrum_residuals.png" alt="Espectro de masa invariante de dimuones y residuales de SIMEX-RACSO" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>
+        <div class="body">
+          <h3>SIMEX-RACSO <small>v2.0.0</small></h3>
+          <p class="kind">C++17 · MPI · Python · Raspberry Pi · CMS Open Data</p>
+          <p>Clúster paralelo reproducible (MPICH Hydra, MPI_Scatterv/Gatherv) con 4 kernels paralelos. Valida la cinemática de eventos de dimuones del CMS Open Data (100,000 eventos reales de MuRun2010B) e integra un generador Monte Carlo con perfil de Voigt, visualización 3D de momentos, benchmarks de escalamiento fuerte y débil y manuscritos LaTeX dirigidos a EJP y RMF-E. Dirigido por el Dr. Cristóbal Miguel García Jaimes.</p>
+          <p class="highlight">Redujo 289 veces el error absoluto medio en la reconstrucción de la masa invariante. Ponencia en el LXIX Congreso Nacional de Física (SMF), Ensenada, octubre 2026.</p>
+          <p class="links"><a href="https://simex-racso.liminalcoded.com/" target="_blank" rel="noopener noreferrer">Ver en vivo</a><a href="https://github.com/OscarPab/SIMEX-RACSO" target="_blank" rel="noopener noreferrer">Código</a><a href="https://doi.org/10.5281/zenodo.24680631" target="_blank" rel="noopener noreferrer">DOI</a></p>
+        </div>
+      </article>
+
+      <article class="card project featured reveal">
+        <div class="thumb"><img src="https://github.com/OscarPab/STAR-DATA/raw/main/paper/figures/app_analyzer.png" alt="Analizador espectral de StarSpectra" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>
+        <div class="body">
+          <h3>StarSpectra <small>v2.2.0</small></h3>
+          <p class="kind">TypeScript · React · PWA · FITS · TAP/ADQL · Vitest</p>
+          <p>Plataforma web y biblioteca para espectroscopía estelar 1D: ajuste no lineal de cuerpo negro de Planck, velocimetría Doppler relativista, anchos equivalentes frente a NIST ASD y bandas TiO, decodificación en el cliente de FITS 1D, diagrama H-R, catálogo de 51 estrellas y consultas en vivo a SIMBAD y NASA Exoplanet Archive.</p>
+          <p class="highlight">Validada con 16 pruebas automatizadas y 5 espectros del Telescopio Espacial Hubble (HST/STIS CALSPEC).</p>
+          <p class="links"><a href="https://star-data.vercel.app/" target="_blank" rel="noopener noreferrer">Ver en vivo</a><a href="https://github.com/OscarPab/STAR-DATA" target="_blank" rel="noopener noreferrer">Código</a><a href="https://doi.org/10.5281/zenodo.24679593" target="_blank" rel="noopener noreferrer">DOI</a></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid three">
+      <article class="card project reveal">
+        <div class="body">
+          <h3>Laboratorio Virtual de Electromagnetismo</h3>
+          <p class="kind">React · Vite · PWA · Accesibilidad WCAG 2.1</p>
+          <p>Simulaciones interactivas de electromagnetismo en unidades SI para democratizar las prácticas experimentales universitarias (FCFM-BUAP), con audioclases y funcionamiento sin conexión.</p>
+          <p class="links"><a href="https://simuladores-electromagnetismo.vercel.app/" target="_blank" rel="noopener noreferrer">Ver en vivo</a></p>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="body">
+          <h3>Mapa de Calidad del Aire</h3>
+          <p class="kind">React · Visualización de datos · Mapas</p>
+          <p>Mapa interactivo con celdas hexagonales para visualizar la calidad del aire en Puebla y Tlaxcala.</p>
+          <p class="links"><a href="https://monitoreo-particulas.vercel.app/" target="_blank" rel="noopener noreferrer">Ver en vivo</a></p>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="body">
+          <h3>Analizador de Imágenes RGB</h3>
+          <p class="kind">React · Canvas API · Recharts</p>
+          <p>Traza una línea sobre una imagen y obtiene el perfil de intensidad de los canales rojo, verde y azul, con suavizado y exportación a CSV.</p>
+          <p class="links"><a href="https://analizador-imagenes-rgb.vercel.app/" target="_blank" rel="noopener noreferrer">Ver en vivo</a><a href="https://github.com/OscarPab/analizador-imagenes-rgb" target="_blank" rel="noopener noreferrer">Código</a></p>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="thumb"><img src="images/cargas.webp" alt="Líneas de campo y potencial eléctrico de un par de cargas" loading="lazy" decoding="async" width="960" height="540" onerror="this.parentNode.remove()"></div>
+        <div class="body">
+          <h3>Campo y Potencial Eléctrico</h3>
+          <p class="kind">Python · Spyder · Anaconda</p>
+          <p>Simulación del campo y el potencial eléctrico de un par de cargas puntuales.</p>
+          <p class="links"><a href="https://github.com/OscarPab/Campo-y-Potencial-Electrico" target="_blank" rel="noopener noreferrer">Código</a></p>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="thumb"><img src="images/celula.webp" alt="Cuadrícula de simulación de células" loading="lazy" decoding="async" width="960" height="540" onerror="this.parentNode.remove()"></div>
+        <div class="body">
+          <h3>Célula viva</h3>
+          <p class="kind">Python · Spyder · Anaconda</p>
+          <p>Simulación de evolución celular en una cuadrícula.</p>
+          <p class="links"><a href="https://github.com/OscarPab/Simulacion-de-Celulas" target="_blank" rel="noopener noreferrer">Código</a></p>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="body">
+          <h3>Más desarrollos científicos y de visualización</h3>
+          <p class="kind">Three.js · Remotion · Python</p>
+          <p>Corto documental 3D <em>animacion-cancer</em>, minijuegos web de divulgación científica y el proyecto literario <em>El Códice de Zamná</em>.</p>
+          <p class="links"><a href="https://github.com/OscarPab?tab=repositories" target="_blank" rel="noopener noreferrer">35+ repositorios</a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PUBLICACIONES ================= -->
+<section id="publicaciones">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Publicaciones, software científico (DOI) y congresos</p>
+      <h2>Ciencia abierta</h2>
+      <p class="intro">Obras con DOI en Zenodo, material académico en acceso abierto y participación en congresos.</p>
+    </header>
+    <ul class="pubs">
+      <li class="card pad reveal">
+        <span class="tag">Software científico · MIT</span>
+        <p><strong>Morales Zuñiga, O. P., &amp; García Jaimes, C. M. (2026).</strong> SIMEX-RACSO: A Reproducible C++17/MPI and Python Platform for Kinematic Validation with CMS Open Data and Monte Carlo Simulation of Dimuon Events (v2.0.0). Zenodo / OpenAIRE.</p>
+        <p class="links"><a href="https://doi.org/10.5281/zenodo.24680631" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.24680631</a><a href="https://github.com/OscarPab/SIMEX-RACSO" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+      </li>
+      <li class="card pad reveal">
+        <span class="tag">Software científico · BSD-3-Clause</span>
+        <p><strong>Morales Zuñiga, O. P. (2026).</strong> StarSpectra: Browser-Native Computational Stellar Spectroscopy and Astrophysical Parameter Analysis Platform (v2.2.0). Zenodo / OpenAIRE.</p>
+        <p class="links"><a href="https://doi.org/10.5281/zenodo.24679593" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.24679593</a><a href="https://star-data.vercel.app/" target="_blank" rel="noopener noreferrer">App PWA</a><a href="https://github.com/OscarPab/STAR-DATA" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+      </li>
+      <li class="card pad reveal has-thumb">
+        <img class="book" src="images/libro-latex.webp" alt="Portada de Introducción a LaTeX" loading="lazy" decoding="async" onerror="this.remove()">
+        <div>
+          <span class="tag">Libro · CC BY-NC-SA 4.0</span>
+          <p><strong>Morales Zuñiga, O. P. (2026).</strong> Introducción a LaTeX: Desde Cero hasta Avanzado (2.ª edición ampliada y mejorada). 306 páginas, 30 capítulos, 9 apéndices y 8 plantillas compilables para TeXstudio. Zenodo y ResearchGate. La 1.ª edición se publicó en ResearchGate en marzo de 2025.</p>
+          <p class="links"><a href="https://doi.org/10.5281/zenodo.24674554" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.24674554</a><a href="https://www.researchgate.net/profile/Oscar-Pablo-Morales-Zuniga" target="_blank" rel="noopener noreferrer">ResearchGate</a></p>
+        </div>
+      </li>
+      <li class="card pad reveal">
+        <span class="tag">Traducción · CC BY 4.0</span>
+        <p><strong>Jentzen, A., Kuckuck, B., von Wurstemberger, P., &amp; Morales Zuñiga, O. P. [traductor] (2026).</strong> Introducción Matemática al Deep Learning: Métodos, Implementaciones y Teoría (traducción al español, V1.0.1). 690 páginas, 18 capítulos, 33 figuras y 45 scripts de Python/PyTorch. Asistente de traducción: K. L. Fernandez Carreño (UDLAP). Original: arXiv:2310.20360.</p>
+        <p class="links"><a href="https://doi.org/10.5281/zenodo.24678887" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.24678887</a><a href="https://github.com/OscarPab/introduccion-matematica-deep-learning-es" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+      </li>
+      <li class="card pad reveal">
+        <span class="tag">Divulgación · Animación científica</span>
+        <p><strong>El cáncer de mama: biología, detección y fronteras tecnológicas.</strong> Cortometraje documental animado en 3D, renderizado por código con Three.js dentro de Remotion y con sonido sintetizado en Python.</p>
+        <p class="links"><a href="https://github.com/OscarPab/animacion-cancer" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+      </li>
+      <li class="card pad reveal congress">
+        <span class="tag amber">Ponencia nacional · Octubre 2026</span>
+        <p><strong>LXIX Congreso Nacional de Física (SMF), Ensenada, B.C.</strong> «Diseño de un clúster de bajo costo (Raspberry Pi) para la simulación distribuida de eventos de colisión», División de Partículas y Campos.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= INGENIERIA ================= -->
+<section id="ingenieria" class="alt">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Ingeniería de software · LiminalCoded</p>
+      <h2>Plataformas en producción</h2>
+      <p class="intro">Sistemas comerciales e institucionales que usan clientes y usuarios reales todos los días.</p>
+    </header>
+    <div class="grid three">
+      <article class="card project reveal">
+        <div class="thumb"><img src="https://liminalcoded.com/uploads/proyectos/thumbs/cliente-labfcfm-1280.webp" alt="LabFCFM" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>
+        <div class="body">
+          <h3>LabFCFM · FCFM BUAP</h3>
+          <p class="kind">Sistema institucional · MySQL</p>
+          <p>Inventario, roles, solicitudes, préstamos y devoluciones de equipo de laboratorio desplegado en servidor con MySQL, junto con propuestas de rediseño web para la facultad.</p>
+          <p class="links"><a href="https://www.fcfm.buap.mx/labfcfm/login" target="_blank" rel="noopener noreferrer">Ver en vivo</a></p>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="thumb"><img src="https://liminalcoded.com/uploads/proyectos/thumbs/cliente-laroute14-1280.webp" alt="La Route 14" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>
+        <div class="body">
+          <h3>Panadería y Cafetería La Route 14</h3>
+          <p class="kind">PWA · POS multisucursal</p>
+          <p>Control de roles (administración, vendedores, usuario, pedidos), inventario de charolas, seguimiento de merma, menú digital, reservaciones y alertas por WhatsApp.</p>
+          <p class="links"><a href="https://laroute14.com/" target="_blank" rel="noopener noreferrer">Ver en vivo</a></p>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="thumb"><img src="https://liminalcoded.com/uploads/proyectos/thumbs/cliente-bisgato-1280.webp" alt="Bisgato Repostería" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>
+        <div class="body">
+          <h3>Bisgato Repostería</h3>
+          <p class="kind">E-commerce PWA · Mercado Pago · Uber Eats</p>
+          <p>Repostería que fundé y opero: tienda en línea instalable con carrito, cuentas de clientes, horarios de entrega, checkout con Mercado Pago e integración operativa con Uber Eats.</p>
+          <p class="links"><a href="https://bisgato.shop/" target="_blank" rel="noopener noreferrer">Ver en vivo</a></p>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="thumb"><img src="https://liminalcoded.com/uploads/proyectos/thumbs/cliente-acaparadise-1280.webp" alt="Aca Paradise" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>
+        <div class="body">
+          <h3>AcaParadise</h3>
+          <p class="kind">Turismo digital · Boletos con QR</p>
+          <p>Plataforma que cofundé: venta en línea de experiencias en Barra de Coyuca, boletos digitales con QR, cotizador de yates y hoteles y pagos en línea.</p>
+          <p class="links"><a href="https://acaparadise.com/" target="_blank" rel="noopener noreferrer">Ver en vivo</a></p>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="thumb"><img src="https://liminalcoded.com/uploads/proyectos/thumbs/cliente-catador-1280.webp" alt="Román Valderrábano El Catador" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>
+        <div class="body">
+          <h3>Román Valderrábano El Catador</h3>
+          <p class="kind">E-commerce PWA · Reservas</p>
+          <p>Tienda de café de especialidad de Xicotepec, Puebla, con reservas de tours de catación Q Grader y cuentas de clientes.</p>
+          <p class="links"><a href="https://romanvalderrabanoelcatador.com/" target="_blank" rel="noopener noreferrer">Ver en vivo</a></p>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="thumb"><img src="https://liminalcoded.com/assets/image-optimizer.webp" alt="Herramientas de LiminalCoded" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>
+        <div class="body">
+          <h3>LiminalCoded y AxoSchool</h3>
+          <p class="kind">Productos propios</p>
+          <p>Utilidades gratuitas 100 % en el navegador (Liminal QR, Liminal Studio, generador de aviso de privacidad), invitaciones web CelebraCoded y la plataforma educativa AxoSchool.</p>
+          <p class="links"><a href="https://liminalcoded.com/" target="_blank" rel="noopener noreferrer">Ver en vivo</a></p>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="sub reveal">Proyectos anteriores</h3>
+    <ul class="mini-grid">
+      <li class="card mini reveal"><img src="images/milina-salon-preview.webp" alt="" loading="lazy" decoding="async" width="960" height="540" onerror="this.remove()"><div><h4>Milina Salon</h4><p>Landing page para salón de belleza.</p><p class="links"><a href="https://oscarpab.github.io/milina-salon-landing-page/index.html" target="_blank" rel="noopener noreferrer">Ver</a><a href="https://github.com/OscarPab/milina-salon-landing-page" target="_blank" rel="noopener noreferrer">Código</a></p></div></li>
+      <li class="card mini reveal"><img src="images/dental.webp" alt="" loading="lazy" decoding="async" width="960" height="540" onerror="this.remove()"><div><h4>Dental Core</h4><p>Landing page para clínica dental con formulario de citas.</p><p class="links"><a href="https://oscarpab.github.io/Dental-core/" target="_blank" rel="noopener noreferrer">Ver</a><a href="https://github.com/OscarPab/Dental-core" target="_blank" rel="noopener noreferrer">Código</a></p></div></li>
+      <li class="card mini reveal"><img src="images/haircare.webp" alt="" loading="lazy" decoding="async" width="960" height="540" onerror="this.remove()"><div><h4>Haircare</h4><p>Landing page para salón con galería, precios y reservas.</p><p class="links"><a href="https://oscarpab.github.io/Haircare-/" target="_blank" rel="noopener noreferrer">Ver</a><a href="https://github.com/OscarPab/Haircare-" target="_blank" rel="noopener noreferrer">Código</a></p></div></li>
+      <li class="card mini reveal"><img src="images/pato.webp" alt="" loading="lazy" decoding="async" width="960" height="540" onerror="this.remove()"><div><h4>Pato Place</h4><p>Landing page para restaurante italiano con menú y reservas.</p><p class="links"><a href="https://oscarpab.github.io/pato/" target="_blank" rel="noopener noreferrer">Ver</a><a href="https://github.com/OscarPab/pato" target="_blank" rel="noopener noreferrer">Código</a></p></div></li>
+      <li class="card mini reveal"><img src="images/gato.webp" alt="" loading="lazy" decoding="async" width="960" height="540" onerror="this.remove()"><div><h4>El Taller del Abuelo</h4><p>Videojuego 2D de plataformas con puzzles.</p><p class="links"><a href="https://racsoarom.itch.io/el-taller-del-abuelo" target="_blank" rel="noopener noreferrer">Jugar</a></p></div></li>
+      <li class="card mini reveal"><div><h4>Cafetería e-commerce</h4><p>Tienda en línea para cafetería.</p><p class="links"><a href="https://github.com/OscarPab/cafeteria-ecommerce" target="_blank" rel="noopener noreferrer">Código</a></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= COMUNIDAD ================= -->
+<section id="comunidad">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Código abierto, hackatones y divulgación científica</p>
+      <h2>Comunidad</h2>
+    </header>
+    <div class="grid three">
+      <article class="card pad reveal">
+        <h3>Código abierto científico</h3>
+        <p>Colaboración en el repositorio <strong>SimPEG-Choclo-Inversion</strong> (inversión geofísica y modelado numérico en Python) y mantenimiento de más de 35 repositorios públicos en GitHub (<a href="https://github.com/OscarPab" target="_blank" rel="noopener noreferrer">@OscarPab</a>).</p>
+      </article>
+      <article class="card pad reveal">
+        <h3>Hackatones</h3>
+        <p>Participación en <strong>NASA Space Apps Challenge</strong>, <strong>Major League Hacking</strong> (Global Hack Week: AI/ML Week) y el <strong>Hackathon Jugos del Valle – Santa Clara</strong> (febrero 2026).</p>
+      </article>
+      <article class="card pad reveal">
+        <h3>Divulgación presencial</h3>
+        <p>Observador astronómico en la <strong>Noche de las Estrellas 2026</strong> (BUAP) y trabajo de investigación y difusión en el taller «Bosque Artificial: Investigación en la era de la IA».</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HABILIDADES ================= -->
+<section id="habilidades" class="alt">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Stack técnico, herramientas e idiomas</p>
+      <h2>Habilidades</h2>
+    </header>
+    <div class="grid three skills">
+      <article class="card pad reveal"><h3>Lenguajes</h3><ul class="tags"><li>C++17</li><li>Python</li><li>TypeScript</li><li>JavaScript (ES6+)</li><li>Java</li><li>SQL</li><li>Q# (básico)</li><li>HTML5</li><li>CSS3</li></ul></article>
+      <article class="card pad reveal"><h3>Frameworks y web</h3><ul class="tags"><li>React.js</li><li>Next.js</li><li>Node.js</li><li>Spring Boot</li><li>PWA</li><li>Three.js</li><li>Remotion</li><li>Vitest</li></ul></article>
+      <article class="card pad reveal"><h3>Cómputo científico</h3><ul class="tags"><li>MPI (MPICH Hydra)</li><li>Clústeres Linux / Raspberry Pi</li><li>CMS Open Data</li><li>FITS</li><li>TAP/ADQL (SIMBAD / NASA)</li><li>Monte Carlo</li><li>NumPy / SciPy / Matplotlib</li><li>PyTorch (soporte académico)</li><li>LaTeX / Overleaf / TeXstudio</li></ul></article>
+      <article class="card pad reveal"><h3>Bases de datos y nube</h3><ul class="tags"><li>MySQL</li><li>Google Cloud Platform</li><li>Vercel</li><li>Railway</li><li>Hostinger</li><li>VPS Linux</li><li>Git y GitHub</li><li>Mercado Pago</li></ul></article>
+      <article class="card pad reveal"><h3>Idiomas</h3><ul class="langs"><li><b>Español</b><span>Nativo</span></li><li><b>Inglés</b><span>B2 · Upper-Intermediate: lectura, redacción técnica y científica, comunicación profesional</span></li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section id="contacto">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Contacto</p>
+      <h2>Hablemos</h2>
+      <p class="intro">Busco oportunidades en desarrollo de software y cómputo científico. Escríbeme y te respondo pronto.</p>
+    </header>
+    <ul class="contact-grid">
+      <li class="reveal"><a class="card contact" href="mailto:oscaripingui@gmail.com"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></span><span><small>Correo</small><b>oscaripingui@gmail.com</b></span></a></li>
+      <li class="reveal"><a class="card contact" href="tel:+527441535937"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span><small>Teléfono / WhatsApp</small><b>+52 744 153 5937</b></span></a></li>
+      <li class="reveal"><a class="card contact" href="https://www.linkedin.com/in/oscarpab/" target="_blank" rel="noopener noreferrer"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v2c.8-1.400 2.200-2.200 4-2.200 3.200 0 4 2.100 4 5.200V21h-4v-6c0-1.500-.4-2.500-1.800-2.500S14 13.600 14 15.200V21h-4z"/></svg></span><span><small>LinkedIn</small><b>in/oscarpab</b></span></a></li>
+      <li class="reveal"><a class="card contact" href="https://github.com/OscarPab" target="_blank" rel="noopener noreferrer"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.300-4-2-6-2.500m12 5v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/></svg></span><span><small>GitHub</small><b>OscarPab</b></span></a></li>
+      <li class="reveal"><a class="card contact" href="https://orcid.org/0009-0006-0860-2809" target="_blank" rel="noopener noreferrer"><span class="ico txt">iD</span><span><small>ORCID</small><b>0009-0006-0860-2809</b></span></a></li>
+      <li class="reveal"><a class="card contact" href="https://www.researchgate.net/profile/Oscar-Pablo-Morales-Zuniga" target="_blank" rel="noopener noreferrer"><span class="ico txt">RG</span><span><small>ResearchGate</small><b>Publicaciones</b></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= TARJETA / COMPARTIR ================= -->
+<section id="tarjeta" class="card-section">
+  <div class="wrap">
+    <header class="sec-head center reveal">
+      <p class="eyebrow">Tarjeta de presentación digital</p>
+      <h2>Comparte mi tarjeta</h2>
+      <p class="intro">Envía este portafolio como tarjeta virtual: por WhatsApp, correo o redes, con un código QR o guardando mi contacto directo en tu teléfono.</p>
+    </header>
+
+    <div class="vcard reveal">
+      <div class="vcard-main">
+        <div class="avatar" aria-hidden="true">OP</div>
+        <h3>Oscar Pablo Morales Zuñiga</h3>
+        <p class="vc-role">Física Computacional · Ingeniería de Software</p>
+        <p class="vc-sub">Full-Stack &amp; Scientific Software Engineer<br>Founder · LiminalCoded · AxoSchool</p>
+        <ul class="vc-links">
+          <li><a href="tel:+527441535937">+52 744 153 5937</a></li>
+          <li><a href="mailto:oscaripingui@gmail.com">oscaripingui@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/oscarpab/" target="_blank" rel="noopener noreferrer">linkedin.com/in/oscarpab</a></li>
+          <li><a href="https://github.com/OscarPab" target="_blank" rel="noopener noreferrer">github.com/OscarPab</a></li>
+        </ul>
+      </div>
+      <div class="vcard-qr">
+        <div class="qr" id="qr" role="img" aria-label="Código QR con el enlace a este portafolio"></div>
+        <p class="qr-note">Escanea para abrir el portafolio</p>
+        <p class="qr-url" id="qr-url"></p>
+      </div>
+    </div>
+
+    <div class="share-actions reveal">
+      <button class="btn primary big" id="btn-share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/></svg>Compartir mi tarjeta</button>
+      <button class="btn big" id="btn-vcf" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Guardar contacto</button>
+      <button class="btn big" id="btn-copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span id="copy-label">Copiar enlace</span></button>
+    </div>
+
+    <div class="share-menu" id="share-menu" hidden>
+      <p>Compartir con…</p>
+      <div class="share-options">
+        <a id="sh-wa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a id="sh-tg" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a id="sh-li" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a id="sh-fb" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a id="sh-x" target="_blank" rel="noopener noreferrer">X</a>
+        <a id="sh-mail">Correo</a>
+      </div>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>© <span id="year">2026</span> Oscar Pablo Morales Zuñiga · Hecho con HTML, CSS y JavaScript · Funciona sin conexión (PWA)</p>
+  <p><a href="https://liminalcoded.com/" target="_blank" rel="noopener noreferrer">LiminalCoded</a> · <a href="cv/CV_Integral_Oscar_Pablo_Morales_Zuniga.pdf" download>CV (ES)</a> · <a href="cv/CV_Integral_Oscar_Pablo_Morales_Zuniga_EN.pdf" download>CV (EN)</a></p>
+</footer>
+
+<script src="js/qr.js" defer></script>
+<script src="js/space.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

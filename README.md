@@ -1,41 +1,36 @@
-# OscarPab.github.io
+# Portafolio · Oscar Pablo Morales Zuñiga
 
-Este es un proyecto [Next.js](https://nextjs.org) inicializado con [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+Portafolio, CV y tarjeta de presentación digital. Sitio **estático** (HTML + CSS + JavaScript, sin frameworks ni paso de compilación) y **PWA** instalable que funciona sin conexión.
 
-## Getting Started
+- GitHub Pages: <https://oscarpab.github.io/>
+- Vercel: <https://oscar-pab-github-io.vercel.app/>
 
-First, run the development server:
+## Estructura
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| Ruta | Qué es |
+| --- | --- |
+| `index.html` | Todo el contenido (CV completo, proyectos, publicaciones, contacto, tarjeta) |
+| `css/styles.css` | Estilos |
+| `js/app.js` | Navegación, compartir, vCard, QR, instalación PWA |
+| `js/space.js` | Fondo animado del sistema solar (canvas 2D, sin WebGL) |
+| `js/qr.js` | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) |
+| `sw.js`, `manifest.webmanifest` | PWA |
+| `cv/` | CV en PDF (español e inglés) |
+| `vercel.json` | Configuración de Vercel (sin build, sirve la raíz) |
+
+## Editar y probar
+
+No hay nada que instalar. Para verlo en local:
+
+```
+python -m http.server 8000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre <http://localhost:8000>. Si cambias archivos del "shell" de la PWA (`css`, `js`, `index.html`), sube `VERSION` en `sw.js` para que los visitantes reciban la versión nueva.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Publicación
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Vercel** publica la rama `main` automáticamente.
+- **GitHub Pages** sirve la rama `gh-pages`. Para no mantener dos ramas, en *Settings → Pages* se puede cambiar el origen a `main` y carpeta `/ (root)`.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-=======
-# OscarPab.github.io
-56eb5e690cb916c07729a7400698ae8613a990e2
+Las carpetas `Abrazo/`, `carta/` y `san-valentin/` son páginas independientes y se conservan tal cual.
