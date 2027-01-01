@@ -15,6 +15,7 @@ Portafolio, CV y tarjeta de presentación digital. Sitio **estático** (HTML + C
 | `js/space.js` | Fondo animado del sistema solar (canvas 2D, sin WebGL) |
 | `js/qr.js` | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) |
 | `sw.js`, `manifest.webmanifest` | PWA |
+| `robots.txt`, `sitemap.xml` | Para buscadores. Actualiza `lastmod` cuando cambie el contenido |
 | `cv/` | CV en PDF (español e inglés) |
 | `vercel.json` | Configuración de Vercel (sin build, sirve la raíz) |
 

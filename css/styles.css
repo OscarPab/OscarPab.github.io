@@ -106,7 +106,7 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .btn.outline { border-color: rgba(56, 189, 248, .4); color: #bae6fd; background: transparent; }
 .btn.small { padding: 9px 16px; font-size: .9rem; border-radius: 12px; }
 .btn.big { padding: 15px 26px; font-size: 1.02rem; }
-.social { display: flex; justify-content: center; gap: 12px; margin-top: 30px; }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
 .social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); color: #cbd5e1; font-weight: 700; font-size: .72rem; transition: .2s; }
 .social a:hover { color: #fff; border-color: var(--sky); background: rgba(56, 189, 248, .12); }
 .social svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
