@@ -86,6 +86,8 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
   radial-gradient(ellipse at 38% 48%, rgba(10, 15, 30, .62), rgba(10, 15, 30, .08) 72%),
   linear-gradient(to bottom, rgba(10, 15, 30, .15) 55%, var(--bg) 99%); }
 .hero-inner { max-width: 860px; text-align: center; }
+.hero-id { display: flex; align-items: center; justify-content: center; gap: 30px; text-align: left; }
+.portrait { flex: none; width: 164px; height: 164px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(56, 189, 248, .55); box-shadow: 0 12px 34px rgba(14, 165, 233, .28); }
 .pill { display: inline-flex; gap: 8px; align-items: center; font-size: .85rem; color: #cbd5e1; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, .05); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
 .hero h1 { font-size: clamp(2.4rem, 8vw, 5.2rem); font-weight: 800; color: #fff; letter-spacing: -.045em; }
 .hero h1 span { display: block; background: linear-gradient(90deg, var(--sky), #a5b4fc 55%, var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -242,9 +244,17 @@ section.alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
 .footer p { margin: 0 0 6px; }
 .footer a { color: #cbd5e1; }
 
-/* ============ Animación de entrada ============ */
-.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
-.js .reveal.in { opacity: 1; transform: none; }
+/* ============ Galería ============ */
+.gallery { columns: 3; column-gap: 18px; }
+.gallery figure { margin: 0 0 18px; break-inside: avoid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.gallery img { display: block; width: 100%; height: auto; background: #11182d; }
+.gallery figcaption { padding: 12px 16px 14px; color: #c0cbe0; font-size: .88rem; line-height: 1.45; }
+.gallery:focus-visible { outline: 2px solid var(--sky); outline-offset: 6px; }
+
+/* ============ Animación de entrada ============
+   Solo se mueve: el texto nunca queda invisible (enlaces #ancla, buscadores). */
+.js .reveal { transform: translateY(22px); transition: transform .6s ease; }
+.js .reveal.in { transform: none; }
 
 /* ============ Responsive ============ */
 @media (max-width: 1020px) {
@@ -252,6 +262,7 @@ section.alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
   .top-actions { margin-left: auto; }
   .cards-list { grid-template-columns: repeat(2, 1fr); }
   .grid.three, .contact-grid, .mini-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery { columns: 2; }
 }
 @media (max-width: 760px) {
   :root { --nav-h: 56px; }
@@ -265,6 +276,10 @@ section.alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
   .scroll-hint { display: none; }
   .pubs .has-thumb { grid-template-columns: 1fr; }
   .pubs .book { max-width: 220px; }
+  .hero-id { flex-direction: column; gap: 14px; text-align: center; }
+  .portrait { width: 116px; height: 116px; }
+  .gallery { columns: auto; display: flex; align-items: flex-start; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -22px; padding: 0 22px 12px; scroll-padding: 0 22px; }
+  .gallery figure { flex: 0 0 min(76vw, 320px); margin: 0; scroll-snap-align: start; }
 }
 @media (max-width: 560px) {
   .grid.three, .contact-grid, .mini-grid, .cards-list { grid-template-columns: 1fr; }
@@ -277,7 +292,7 @@ section.alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { transform: none; transition: none; }
   .scroll-hint span { animation: none; }
 }
 @media (display-mode: standalone) {
@@ -288,5 +303,5 @@ section.alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
   body, section.alt, .card-section { background: #fff !important; color: #000 !important; }
   .card { box-shadow: none; border-color: #ccc; background: #fff; }
   .card p, .timeline p, h1, h2, h3, h4, .lead { color: #000 !important; }
-  .js .reveal { opacity: 1; transform: none; }
+  .js .reveal { transform: none; }
 }
