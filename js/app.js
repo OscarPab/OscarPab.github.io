@@ -35,6 +35,45 @@
     sections.forEach(function (s) { no.observe(s); });
   }
 
+  // ---------- Fotos: ver completa ----------
+  // Sin JavaScript cada foto es un enlace normal a la imagen.
+  var visor = $('#visor'), fotos = $$('.foto');
+  if (visor && visor.showModal && fotos.length) {
+    var actual = 0, x0 = null;
+    var ver = function (n) {
+      actual = (n + fotos.length) % fotos.length;
+      var de = fotos[actual], foto = $('img', visor), src = $('img', de);
+      foto.src = src.getAttribute('src');
+      foto.alt = src.alt;
+      foto.width = src.getAttribute('width');
+      foto.height = src.getAttribute('height');
+      ['small', 'b', 'span'].forEach(function (t) { $('figcaption ' + t, visor).textContent = $('figcaption ' + t, de).textContent; });
+      $('output', visor).textContent = (actual + 1) + ' de ' + fotos.length;
+    };
+    fotos.forEach(function (f, n) {
+      $('a', f).addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault(); ver(n); visor.showModal();
+      });
+    });
+    visor.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b && b.hasAttribute('data-ir')) ver(actual + Number(b.getAttribute('data-ir')));
+      else if (b || !e.target.closest('img, figcaption, .visor-nav')) visor.close();
+    });
+    visor.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') ver(actual + 1);
+      if (e.key === 'ArrowLeft') ver(actual - 1);
+    });
+    visor.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    visor.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var d = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(d) > 50) ver(actual + (d < 0 ? 1 : -1));
+    });
+    visor.addEventListener('close', function () { $('a', fotos[actual]).focus(); });
+  }
+
   // ---------- Datos de la tarjeta ----------
   var PERFIL = {
     nombre: 'Oscar Pablo Morales Zuñiga',

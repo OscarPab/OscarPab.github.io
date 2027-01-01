@@ -2,7 +2,7 @@
    - Páginas: red primero (siempre ves lo último) y copia local si no hay internet.
    - Archivos propios (css, js, imágenes, PDFs): caché primero y se actualizan en segundo plano.
    Sube VERSION cuando cambies archivos del "shell" para forzar la actualización. */
-var VERSION = 'v3';
+var VERSION = 'v4';
 var CACHE = 'oscarpab-' + VERSION;
 var SHELL = [
   './',
