@@ -35,20 +35,30 @@
     sections.forEach(function (s) { no.observe(s); });
   }
 
-  // ---------- Fotos: ver completa ----------
+  // ---------- Fotos: pop-up sobre la misma página ----------
   // Sin JavaScript cada foto es un enlace normal a la imagen.
   var visor = $('#visor'), fotos = $$('.foto');
   if (visor && visor.showModal && fotos.length) {
-    var actual = 0, x0 = null;
+    var actual = 0, x0 = null, tira = $('.visor-tira', visor);
+    fotos.forEach(function (f, n) {
+      var b = document.createElement('button'), m = document.createElement('img');
+      b.type = 'button';
+      b.setAttribute('data-foto', n);
+      b.setAttribute('aria-label', $('figcaption b', f).textContent);
+      m.alt = ''; m.loading = 'lazy';
+      m.src = $('img', f).getAttribute('srcset').split(' ')[0];
+      b.appendChild(m); tira.appendChild(b);
+    });
     var ver = function (n) {
       actual = (n + fotos.length) % fotos.length;
-      var de = fotos[actual], foto = $('img', visor), src = $('img', de);
+      var de = fotos[actual], foto = $('.visor-foto img', visor), src = $('img', de);
+      // El fondo borroso se ve al instante mientras llega la foto grande.
+      $('.visor-foto', visor).style.backgroundImage = de.style.backgroundImage;
       foto.src = src.getAttribute('src');
       foto.alt = src.alt;
-      foto.width = src.getAttribute('width');
-      foto.height = src.getAttribute('height');
-      ['small', 'b', 'span'].forEach(function (t) { $('figcaption ' + t, visor).textContent = $('figcaption ' + t, de).textContent; });
-      $('output', visor).textContent = (actual + 1) + ' de ' + fotos.length;
+      ['small', 'b', 'span'].forEach(function (t) { $('.visor-info > ' + t, visor).textContent = $('figcaption ' + t, de).textContent; });
+      $('output', visor).textContent = 'Foto ' + (actual + 1) + ' de ' + fotos.length;
+      $$('button', tira).forEach(function (b, k) { b.setAttribute('aria-current', k === actual); });
     };
     fotos.forEach(function (f, n) {
       $('a', f).addEventListener('click', function (e) {
@@ -58,8 +68,9 @@
     });
     visor.addEventListener('click', function (e) {
       var b = e.target.closest('button');
-      if (b && b.hasAttribute('data-ir')) ver(actual + Number(b.getAttribute('data-ir')));
-      else if (b || !e.target.closest('img, figcaption, .visor-nav')) visor.close();
+      if (e.target === visor || (b && b.classList.contains('visor-x'))) visor.close();
+      else if (b && b.hasAttribute('data-ir')) ver(actual + Number(b.getAttribute('data-ir')));
+      else if (b) ver(Number(b.getAttribute('data-foto')));
     });
     visor.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') ver(actual + 1);
@@ -71,7 +82,7 @@
       var d = e.changedTouches[0].clientX - x0; x0 = null;
       if (Math.abs(d) > 50) ver(actual + (d < 0 ? 1 : -1));
     });
-    visor.addEventListener('close', function () { $('a', fotos[actual]).focus(); });
+    visor.addEventListener('close', function () { $('a', fotos[actual]).focus({ preventScroll: true }); });
   }
 
   // ---------- Datos de la tarjeta ----------
