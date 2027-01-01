@@ -1,16 +1,18 @@
 /* Service worker del portafolio.
    - Páginas: red primero (siempre ves lo último) y copia local si no hay internet.
    - Archivos propios (css, js, imágenes, PDFs): caché primero y se actualizan en segundo plano.
-   Sube VERSION cuando cambies archivos del "shell" para forzar la actualización. */
-var VERSION = 'v4';
+   Al cambiar css o js: sube V aquí y el ?v= de index.html con el mismo número.
+   Así una página nueva nunca se mezcla con un diseño viejo guardado. */
+var V = '5';
+var VERSION = 'v' + V;
 var CACHE = 'oscarpab-' + VERSION;
 var SHELL = [
   './',
   'index.html',
-  'css/styles.css',
-  'js/app.js',
-  'js/space.js',
-  'js/qr.js',
+  'css/styles.css?v=' + V,
+  'js/app.js?v=' + V,
+  'js/space.js?v=' + V,
+  'js/qr.js?v=' + V,
   'manifest.webmanifest',
   'favicon.ico',
   'icons/icon-192.png',
@@ -20,7 +22,7 @@ var SHELL = [
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
-    caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })
+    caches.open(CACHE).then(function (c) { return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); })
   );
 });
 
@@ -41,7 +43,7 @@ self.addEventListener('fetch', function (event) {
 
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: 'no-cache' }).then(function (res) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); });
         return res;
