@@ -87,7 +87,14 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
   linear-gradient(to bottom, rgba(10, 15, 30, .15) 55%, var(--bg) 99%); }
 .hero-inner { max-width: 860px; text-align: center; }
 .hero-id { display: flex; align-items: center; justify-content: center; gap: 30px; text-align: left; }
-.portrait { flex: none; width: 164px; height: 164px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(56, 189, 248, .55); box-shadow: 0 12px 34px rgba(14, 165, 233, .28); }
+.planet { position: relative; flex: none; width: 172px; height: 172px; margin: 0 26px; }
+.portrait { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid transparent;
+  background: linear-gradient(135deg, var(--sky), #a5b4fc 55%, var(--amber)) border-box; box-shadow: 0 12px 40px rgba(14, 165, 233, .3); }
+.ring { position: absolute; left: -23%; top: -6%; width: 146%; height: 146%; overflow: visible; pointer-events: none; }
+.ring path { stroke: rgba(251, 191, 36, .75); stroke-width: 1.6; }
+.ring.back path { stroke: rgba(56, 189, 248, .55); }
+.moon { fill: var(--amber); stroke: none; offset-path: path("M22 120a98 34 0 1 0 196 0a98 34 0 1 0 -196 0"); animation: orbit 16s linear infinite; }
+@keyframes orbit { from { offset-distance: 12%; } to { offset-distance: 112%; } }
 .pill { display: inline-flex; gap: 8px; align-items: center; font-size: .85rem; color: #cbd5e1; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, .05); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
 .hero h1 { font-size: clamp(2.4rem, 8vw, 5.2rem); font-weight: 800; color: #fff; letter-spacing: -.045em; }
 .hero h1 span { display: block; background: linear-gradient(90deg, var(--sky), #a5b4fc 55%, var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -244,12 +251,50 @@ section.alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
 .footer p { margin: 0 0 6px; }
 .footer a { color: #cbd5e1; }
 
-/* ============ Galería ============ */
-.gallery { columns: 3; column-gap: 18px; }
-.gallery figure { margin: 0 0 18px; break-inside: avoid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.gallery img { display: block; width: 100%; height: auto; background: #11182d; }
-.gallery figcaption { padding: 12px 16px 14px; color: #c0cbe0; font-size: .88rem; line-height: 1.45; }
-.gallery:focus-visible { outline: 2px solid var(--sky); outline-offset: 6px; }
+/* ============ Galería ============
+   12 celdas: 4x3 en escritorio, 3x4 en tablet y 2x6 en celular. Siempre cierra sin huecos. */
+.fotos-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin: 56px 0 20px; }
+.fotos-head .sub { margin: 0; }
+.fotos-head p { margin: 0; color: var(--muted); font-size: .92rem; }
+.fotos { display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); aspect-ratio: 4 / 3.15;
+  grid-template-areas: "poster poster mar expo" "poster poster mar safari" "tele tele colegas cierre"; }
+.foto { position: relative; margin: 0; min-width: 0; min-height: 0; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: #11182d; box-shadow: 0 14px 40px rgba(0, 0, 0, .22); transition: border-color .25s; isolation: isolate; }
+.foto a { position: absolute; inset: 0; border-radius: inherit; }
+.foto a:focus-visible { outline-offset: -4px; border-radius: inherit; z-index: 2; }
+.foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.foto:hover { border-color: rgba(56, 189, 248, .5); }
+.foto:hover img { transform: scale(1.04); }
+.foto figcaption { position: absolute; inset: auto 0 0 0; z-index: 1; pointer-events: none; padding: 64px 16px 14px; line-height: 1.3;
+  background: linear-gradient(to top, rgba(10, 15, 30, .94) 12%, rgba(10, 15, 30, .72) 48%, rgba(10, 15, 30, 0)); }
+.foto small, .visor small { display: block; font-family: var(--mono); font-size: .72rem; color: var(--amber); margin-bottom: 3px; }
+.foto b, .visor b { display: block; color: #fff; font-size: .96rem; font-weight: 650; }
+.foto span { display: none; }
+.f-poster { grid-area: poster; } .f-poster img { object-position: 50% 15%; }
+.f-mar { grid-area: mar; } .f-mar img { object-position: 59% 50%; }
+.f-expo { grid-area: expo; } .f-expo img { object-position: 50% 78%; }
+.f-safari { grid-area: safari; } .f-safari img { object-position: 50% 45%; }
+.f-tele { grid-area: tele; } .f-tele img { object-position: 50% 68%; }
+.f-colegas { grid-area: colegas; } .f-colegas img { object-position: 60% 50%; }
+.f-cierre { grid-area: cierre; } .f-cierre img { object-position: 50% 0; }
+.f-poster figcaption { padding: 90px 24px 22px; }
+.f-poster b { font-size: 1.45rem; font-weight: 750; letter-spacing: -.02em; }
+.f-poster span { display: block; margin-top: 6px; max-width: 46ch; color: #cbd5e1; font-size: .94rem; line-height: 1.45; }
+
+/* Foto ampliada */
+.visor { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; color: var(--text); background: rgba(7, 11, 24, .94); padding: 20px clamp(16px, 4vw, 48px); }
+.visor::backdrop { background: rgba(7, 11, 24, .7); }
+.visor[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; justify-items: center; touch-action: pan-y; }
+.visor figure { margin: 0; min-height: 0; max-width: 100%; display: grid; align-content: center; gap: 16px; justify-items: center; }
+.visor img { max-width: 100%; max-height: calc(100dvh - 236px); width: auto; height: auto; object-fit: contain; border-radius: var(--radius); border: 1px solid var(--line-strong); }
+.visor figcaption { max-width: 62ch; text-align: center; line-height: 1.45; }
+.visor b { font-size: 1.1rem; }
+.visor span { display: block; margin-top: 2px; color: #c0cbe0; font-size: .94rem; }
+.visor-nav { display: flex; align-items: center; gap: 18px; }
+.visor-nav output { min-width: 5ch; text-align: center; font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+.visor button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; cursor: pointer; color: #fff; border: 1px solid var(--line-strong); background: rgba(28, 40, 72, .85); transition: background .2s, border-color .2s; }
+.visor button:hover { border-color: var(--sky); background: rgba(56, 189, 248, .2); }
+.visor-x { position: absolute; top: 16px; right: 16px; }
+html:has(.visor[open]) { overflow: hidden; }
 
 /* ============ Animación de entrada ============
    Solo se mueve: el texto nunca queda invisible (enlaces #ancla, buscadores). */
@@ -262,7 +307,8 @@ section.alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
   .top-actions { margin-left: auto; }
   .cards-list { grid-template-columns: repeat(2, 1fr); }
   .grid.three, .contact-grid, .mini-grid { grid-template-columns: repeat(2, 1fr); }
-  .gallery { columns: 2; }
+  .fotos { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, minmax(0, 1fr)); aspect-ratio: 3 / 4.1;
+    grid-template-areas: "poster poster mar" "poster poster mar" "expo safari colegas" "tele tele cierre"; }
 }
 @media (max-width: 760px) {
   :root { --nav-h: 56px; }
@@ -277,13 +323,19 @@ section.alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
   .pubs .has-thumb { grid-template-columns: 1fr; }
   .pubs .book { max-width: 220px; }
   .hero-id { flex-direction: column; gap: 14px; text-align: center; }
-  .portrait { width: 116px; height: 116px; }
-  .gallery { columns: auto; display: flex; align-items: flex-start; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -22px; padding: 0 22px 12px; scroll-padding: 0 22px; }
-  .gallery figure { flex: 0 0 min(76vw, 320px); margin: 0; scroll-snap-align: start; }
+  .planet { width: 128px; height: 128px; margin-bottom: 8px; }
 }
 @media (max-width: 560px) {
   .grid.three, .contact-grid, .mini-grid, .cards-list { grid-template-columns: 1fr; }
   .stats b { font-size: 1.8rem; }
+  .fotos { gap: 10px; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(6, minmax(0, 1fr)); aspect-ratio: 2 / 6.3;
+    grid-template-areas: "poster poster" "poster poster" "mar expo" "mar safari" "tele tele" "colegas cierre"; }
+  .foto { border-radius: 14px; }
+  .foto figcaption { padding: 44px 12px 11px; }
+  .foto b { font-size: .86rem; }
+  .f-poster figcaption { padding: 70px 16px 16px; }
+  .f-poster b { font-size: 1.2rem; }
+  .f-poster span { font-size: .86rem; }
   .btn.big { width: 100%; }
   .share-actions { flex-direction: column; }
   .timeline { padding-left: 26px; }
@@ -293,7 +345,8 @@ section.alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { transform: none; transition: none; }
-  .scroll-hint span { animation: none; }
+  .scroll-hint span, .moon { animation: none; offset-distance: 30%; }
+  .foto:hover img { transform: none; }
 }
 @media (display-mode: standalone) {
   .btn-install { display: none !important; }
